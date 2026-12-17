@@ -226,10 +226,10 @@ def underwater_perturb(
     )
     transmission = torch.exp(-beta * beta_jitter * depth * float(strength))
     ambient = images.new_tensor(ambient_color).view(1, 3, 1, 1)
-    ambient *= float(ambient_jitter[0]) + (
-        float(ambient_jitter[1]) - float(ambient_jitter[0])
-    ) * torch.rand(
-        (batch, 1, 1, 1), device=images.device, dtype=images.dtype
+    ambient = ambient * (
+        float(ambient_jitter[0])
+        + (float(ambient_jitter[1]) - float(ambient_jitter[0]))
+        * torch.rand((batch, 1, 1, 1), device=images.device, dtype=images.dtype)
     )
     return (images * transmission + ambient * (1.0 - transmission)).clamp(0.0, 1.0)
 
